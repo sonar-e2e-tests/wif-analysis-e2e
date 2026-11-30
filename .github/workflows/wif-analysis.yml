@@ -8,6 +8,10 @@ on:
       correlation_id:
         required: true
         type: string
+      token_lifetime_minutes:
+        required: false
+        type: string
+        default: ''
   push:
     branches:
       - main
@@ -30,9 +34,10 @@ jobs:
           path: ~/.sonar/cache
           key: ${{ runner.os }}-sonar
           restore-keys: ${{ runner.os }}-sonar
-      - uses: SonarSource/sonarqube-auth-action@v1.2
+      - uses: SonarSource/sonarqube-auth-action@feature/ap/SC-64365-token-lifetime-minutes-input
         id: auth
         with:
+          token-lifetime-minutes: ${{ inputs.token_lifetime_minutes }}
           oidc-audience: https://dev.sonarcloud.io
           sonar-api-base-url: https://api.sc-dev10.io
       - name: SonarQube Scan
